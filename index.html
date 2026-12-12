@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONO — Minimal Everyday Goods</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="#home" class="navbar-brand">MONO</a>
+        <nav aria-label="Primary">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Open shopping cart" aria-controls="cartDrawer" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="cart-label">Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">New Season Collection</p>
+                    <h1 class="hero-title">Quietly crafted essentials for everyday living.</h1>
+                    <p class="hero-description">Thoughtful objects in natural materials and neutral tones, designed to last without cluttering your space.</p>
+                    <a href="#products" class="btn btn-primary">Shop Collection</a>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-placeholder">
+                        <span>MONO / 01</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Goods</h2>
+                    <p class="section-subtitle">Six curated staples ready to ship.</p>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Rendered by js/script.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="navbar-brand">MONO</span>
+                <p>Minimalist objects for home and studio.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#products">Shop</a>
+                <a href="mailto:hello@monogoods.example">hello@monogoods.example</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 MONO Goods. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Side Panel Backdrop & Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+        <div class="cart-drawer-header">
+            <h2 id="cartDrawerTitle">Your Cart (<span id="drawerItemCount">0</span>)</h2>
+            <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div class="cart-drawer-body" id="cartBody">
+            <div class="cart-items" id="cartItems"></div>
+
+            <div class="cart-empty" id="cartEmpty">
+                <p>Your cart is empty.</p>
+                <button type="button" class="btn btn-secondary" id="continueShoppingBtn">Browse items</button>
+            </div>
+
+            <form class="checkout-form" id="checkoutForm" hidden novalidate>
+                <div class="checkout-divider"></div>
+                <h3 class="checkout-heading">Mock Checkout</h3>
+                <p class="checkout-note">Demo only — no real payment is processed.</p>
+
+                <div class="form-field">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" name="name" placeholder="Alex Morgan" required autocomplete="name">
+                </div>
+
+                <div class="form-field">
+                    <label for="customerAddress">Shipping Address</label>
+                    <textarea id="customerAddress" name="address" rows="3" placeholder="123 Mercer Street, Apt 4B, New York, NY 10012" required autocomplete="street-address"></textarea>
+                </div>
+
+                <p class="form-error" id="checkoutError" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn-primary btn-full">Place Mock Order</button>
+            </form>
+
+            <div class="order-confirmation" id="orderConfirmation" hidden>
+                <div class="confirmation-badge" aria-hidden="true">&#10003;</div>
+                <h3>Order Confirmed</h3>
+                <p id="confirmationMessage"></p>
+                <button type="button" class="btn btn-secondary btn-full" id="newOrderBtn">Continue Shopping</button>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer" id="cartFooter" hidden>
+            <div class="cart-total-row">
+                <span>Total</span>
+                <strong id="cartTotal">$0.00</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
